@@ -1,0 +1,2 @@
+# Keep the bytes of the design directories as they are, so CHECKSUMS.sha256 holds on every checkout.
+* -text

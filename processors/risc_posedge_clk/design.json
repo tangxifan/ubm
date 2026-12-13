@@ -1,0 +1,162 @@
+{
+  "format_version": "1.0",
+  "name": "risc_posedge_clk",
+  "version": "0.1.0",
+  "description": "8-bit RISC core with ALU, controller FSM, program counter, instruction register, four registers and a 256x8 program memory",
+  "license": "MIT",
+  "top": "RISC_core_mem_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/ALU.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/Controller.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/IR.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/Memory.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/Mux_31.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/Mux_51.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/PC.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/Reg_1bit.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/Reg_8bit.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/RISC_core_mem_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/RISC_core_top.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/risc_posedge_clk.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/RISC_testbench.v",
+      "top": "RISC_testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "extra_files",
+      "path": "Makefile"
+    },
+    {
+      "type": "extra_files",
+      "path": "test_risc_posedge_clk.py"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 40,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "needs": {
+    "min_lut_size": 4,
+    "features": []
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high",
+      "async": false
+    },
+    {
+      "name": "bus_1_out",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "Reg_R0_out",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "Reg_R1_out",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "Reg_R2_out",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "Reg_R3_out",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "processor",
+    "risc",
+    "8-bit",
+    "single-clock",
+    "fsm"
+  ],
+  "known_issues": [
+    "The program is hard-coded in Memory.v as a case statement, so the design has no memory initialization file.",
+    "RISC_testbench.v only runs for 6000 ns and ends with $stop; it checks nothing. test_risc_posedge_clk.py (cocotb) does the same."
+  ],
+  "hierarchy": [
+    {
+      "module": "RISC_core_top",
+      "purpose": "processor core: datapath, controller and registers"
+    },
+    {
+      "module": "Controller",
+      "purpose": "multi-state instruction control FSM"
+    },
+    {
+      "module": "ALU",
+      "purpose": "add, subtract, AND and NOT"
+    },
+    {
+      "module": "Memory",
+      "purpose": "256x8 program and data memory with the program in a case statement"
+    }
+  ]
+}
