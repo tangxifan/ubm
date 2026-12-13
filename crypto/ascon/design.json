@@ -1,0 +1,86 @@
+{
+  "format_version": "1.0",
+  "name": "ascon",
+  "version": "0.1.0",
+  "description": "Ascon permutation (6, 8 or 12 rounds), the core of Ascon-AEAD and Ascon-Hash, one round per clock",
+  "license": "MIT",
+  "top": "ascon_p",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/ascon_p.v"
+    },
+    {
+      "type": "testbench",
+      "path": "tb/ascon_p_tb.v",
+      "top": "ascon_p_tb",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/ascon.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "start",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "rounds",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "state_in",
+      "direction": "in",
+      "width": 320,
+      "function": "data"
+    },
+    {
+      "name": "state_out",
+      "direction": "out",
+      "width": 320,
+      "function": "data"
+    },
+    {
+      "name": "done",
+      "direction": "out",
+      "function": "other"
+    }
+  ],
+  "tags": [
+    "crypto",
+    "aead",
+    "hash",
+    "lightweight",
+    "single-clock"
+  ]
+}
