@@ -12,7 +12,7 @@ It integrates a 12-stage serial shift register pipeline (tapped at stages 3, 7, 
 Source codes
 ~~~~~~~~~~~~
 
-See details in ``interface/test_modes/k6_N10/K6N10_test_modes.v``
+See details in ``interface/test_modes/k6_n10/K6N10_test_modes.v``
 
 Block Diagram
 ~~~~~~~~~~~~~

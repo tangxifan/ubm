@@ -28,7 +28,7 @@ IVERILOG_TEMP_DIR = _iverilog_temp
 TMP_VEXRISC5 = _tmp_vexrisc5
 VEXRISC5_GIT_URL = https://github.com/SpinalHDL/VexRiscv.git
 VEXRISC5_RTL = VexRiscv.v
-VEXRISC5_LDIR_PREFIX = ${PWD}/processors/VexRiscv
+VEXRISC5_LDIR_PREFIX = ${PWD}/processors/vexriscv
 VEXRISC5S_LDIR= ${VEXRISC5_LDIR_PREFIX}_small/rtl/
 VEXRISC5F_LDIR= ${VEXRISC5_LDIR_PREFIX}_full/rtl/
 VEXRISC5_MURAX_RTL = Murax.v
@@ -105,7 +105,7 @@ RS485_LDIR_TB = ${RS485_LDIR_PREFIX}/testbench/
 # fpga-can
 TMP_FPGACAN = _tmp_fpga_can
 FPGACAN_GIT_URL = https://github.com/WangXuan95/FPGA-CAN.git
-FPGACAN_LDIR_PREFIX = ${PWD}/interface/fpga-can
+FPGACAN_LDIR_PREFIX = ${PWD}/interface/fpga_can
 FPGACAN_RTL_FLIST = "can_level_bit.v" "can_level_packet.v" "can_top.v"
 FPGACAN_TB_FLIST = "tb_can_top.v"
 FPGACAN_MISC_FLIST = "README.md" "LICENSE"

@@ -12,7 +12,7 @@ It integrates a centralized FSM controller, program ROM memory, an instruction r
 Source codes
 ~~~~~~~~~~~~
 
-See details in ``interface/SAPone``
+See details in ``interface/sapone``
 
 Block Diagram
 ~~~~~~~~~~~~~

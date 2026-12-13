@@ -32,9 +32,9 @@ The list of external benchmarks is as follows. Please double check before using.
 - interface/tiny\_spi
 - interface/sockit\_owm
 - interface/fpga\_can
-- processors/VexRiscv\_full
-- processors/VexRiscv\_murax
-- processors/VexRiscv\_small
+- processors/vexriscv\_full
+- processors/vexriscv\_murax
+- processors/vexriscv\_small
 - dsp/dspfilters
 - dsp/cordic
 - dsp/cordic\_core

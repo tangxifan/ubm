@@ -8,7 +8,7 @@ FPGA-liteCAN
 Source Code
 ~~~~~~~~~~~
 
-You can find source files under ``interface/fpga-can``
+You can find source files under ``interface/fpga_can``
 
 Technical Notes
 ~~~~~~~~~~~~~~~

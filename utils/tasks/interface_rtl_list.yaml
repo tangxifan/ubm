@@ -6,30 +6,30 @@ routing_test:
 
 SAPone:
   source:
-    - interface/SAPone/rtl/ACC.v
-    - interface/SAPone/rtl/ADDSUB.v
-    - interface/SAPone/rtl/BRegister.v
-    - interface/SAPone/rtl/Controller.v
-    - interface/SAPone/rtl/IR.v
-    - interface/SAPone/rtl/MAR.v
-    - interface/SAPone/rtl/OutputRegister.v
-    - interface/SAPone/rtl/PC.v
-    - interface/SAPone/rtl/ROM.v
-    - interface/SAPone/rtl/SAPone.v
+    - interface/sapone/rtl/ACC.v
+    - interface/sapone/rtl/ADDSUB.v
+    - interface/sapone/rtl/BRegister.v
+    - interface/sapone/rtl/Controller.v
+    - interface/sapone/rtl/IR.v
+    - interface/sapone/rtl/MAR.v
+    - interface/sapone/rtl/OutputRegister.v
+    - interface/sapone/rtl/PC.v
+    - interface/sapone/rtl/ROM.v
+    - interface/sapone/rtl/SAPone.v
   top_module: SAPone
-  cocotb_dir: interface/SAPone
+  cocotb_dir: interface/sapone
 
 k4n4_test_modes:
   source:
-    - interface/test_modes/k4_N4/K4N4_test_modes.v
+    - interface/test_modes/k4_n4/K4N4_test_modes.v
   top_module: K4N4_test_modes
-  cocotb_dir: interface/test_modes/k4_N4
+  cocotb_dir: interface/test_modes/k4_n4
 
 k6n10_test_modes:
   source:
-    - interface/test_modes/k6_N10/K6N10_test_modes.v
+    - interface/test_modes/k6_n10/K6N10_test_modes.v
   top_module: K6N10_test_modes
-  cocotb_dir: interface/test_modes/k6_N10
+  cocotb_dir: interface/test_modes/k6_n10
   
 test_mode_low:
   source:

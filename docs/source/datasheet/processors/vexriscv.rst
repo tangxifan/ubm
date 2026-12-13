@@ -12,9 +12,9 @@ Source codes
 
 See details in
 
-- ``processors/VexRiscv_small``
-- ``processors/VexRiscv_murax``
-- ``processors/VexRiscv_full``
+- ``processors/vexriscv_small``
+- ``processors/vexriscv_murax``
+- ``processors/vexriscv_full``
 
 VexRiscv Small
 ~~~~~~~~~~~~~~

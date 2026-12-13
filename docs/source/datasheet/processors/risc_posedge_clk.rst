@@ -11,7 +11,7 @@ This module and its associated submodules implement a complete 8-bit RISC proces
 Source codes
 ~~~~~~~~~~~~
 
-See details in ``processors/RISC_posedge_clk``
+See details in ``processors/risc_posedge_clk``
 
 Block Diagram
 ~~~~~~~~~~~~~
