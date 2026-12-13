@@ -1,0 +1,181 @@
+{
+  "format_version": "1.0",
+  "name": "wbuart32",
+  "version": "0.1.0",
+  "description": "Wishbone-controlled UART with a FIFO (ZipCPU wbuart32)",
+  "license": "GPL-3.0-or-later",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/ZipCPU/wbuart32"
+  },
+  "top": "wbuart",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "VERSION.md"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axiluart.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rxuart.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rxuartlite.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/skidbuffer.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/txuart.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/txuartlite.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ufifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wbuart-insert.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wbuart.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/wbuart32.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of i_clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "i_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "i_wb_cyc",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_stb",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_we",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_addr",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "i_wb_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "i_wb_sel",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "o_wb_stall",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_ack",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_data",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "i_uart_rx",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_uart_tx",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "i_cts_n",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_rts_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_uart_rx_int",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_uart_tx_int",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_uart_rxfifo_int",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_uart_txfifo_int",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "uart",
+    "wishbone"
+  ],
+  "known_issues": [
+    "rtl/wbuart-insert.v is a fragment that needs the macros of a bus map (UART_SETUP_ADDR and others); it does not compile alone, and the top wbuart does not use it."
+  ]
+}

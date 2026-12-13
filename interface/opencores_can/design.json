@@ -1,0 +1,240 @@
+{
+  "format_version": "1.0",
+  "name": "opencores_can",
+  "version": "0.1.0",
+  "description": "WISHBONE-compatible CAN bus controller (OpenCores can)",
+  "license": "LGPL-2.1-or-later",
+  "origin": {
+    "source": "opencores",
+    "url": "https://opencores.org/projects/can"
+  },
+  "top": "can_top",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "rtl/verilog/README.txt"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_acf.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_bsp.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_btl.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_crc.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/verilog/can_defines.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_fifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_ibo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_register.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_register_asyn.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_register_asyn_syn.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_register_syn.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_registers.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/verilog/can_top.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/can_testbench.v",
+      "top": "can_testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "rtl_other",
+      "path": "testbench/can_testbench_defines.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "testbench/timescale.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/opencores_can.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "rtl": {
+    "include_dirs": [
+      "rtl/verilog",
+      "testbench"
+    ]
+  },
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of wb_clk_i, clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "wb_clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "wb_rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "wb_dat_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "wb_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_adr_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "wb_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "ale_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "rd_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wr_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "port_0_io",
+      "direction": "inout",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "cs_can_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rx_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tx_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "bus_off_on",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "irq_on",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "clkout_o",
+      "direction": "out",
+      "function": "clock"
+    },
+    {
+      "name": "mbist_si_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mbist_so_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mbist_ctrl_i",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "can",
+    "wishbone"
+  ]
+}

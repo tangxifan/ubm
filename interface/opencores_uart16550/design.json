@@ -1,0 +1,270 @@
+{
+  "format_version": "1.0",
+  "name": "opencores_uart16550",
+  "version": "0.1.0",
+  "description": "WISHBONE-compatible 16550-style UART (OpenCores uart16550)",
+  "license": "LGPL-2.1-or-later",
+  "origin": {
+    "source": "opencores",
+    "url": "https://opencores.org/projects/uart16550"
+  },
+  "top": "uart_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/raminfr.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/uart_debug_if.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/uart_defines.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/uart_receiver.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/uart_regs.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/uart_rfifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/uart_sync_flops.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/uart_tfifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/uart_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/uart_transmitter.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/uart_wb.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "testbench/readme.txt"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/test_cases/uart_int.v",
+      "top": "testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/uart_device.v",
+      "top": "testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/uart_device_utilities.v",
+      "top": "testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/uart_log.v",
+      "top": "testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/uart_test.v",
+      "top": "testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/uart_testbench.v",
+      "top": "testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "rtl_other",
+      "path": "testbench/uart_testbench_defines.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/uart_testbench_utilities.v",
+      "top": "testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/uart_wb_utilities.v",
+      "top": "testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "extra_files",
+      "path": "testbench/vapi.log"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/wb_mast.v",
+      "top": "testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/wb_master_model.v",
+      "top": "testbench",
+      "stage": "functional"
+    },
+    {
+      "type": "rtl_other",
+      "path": "testbench/wb_model_defines.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/opencores_uart16550.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "rtl": {
+    "include_dirs": [
+      "rtl",
+      "testbench"
+    ]
+  },
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of wb_clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "wb_clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "wb_rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "wb_adr_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_sel_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "int_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "stx_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "srx_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "rts_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "cts_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dtr_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dsr_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "ri_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dcd_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "baud_o",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "uart",
+    "wishbone"
+  ]
+}

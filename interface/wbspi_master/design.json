@@ -1,0 +1,155 @@
+{
+  "format_version": "1.0",
+  "name": "wbspi_master",
+  "version": "0.1.0",
+  "description": "SPI master core with a Wishbone bus interface",
+  "license": "CC-BY-NC-SA-4.0",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/daringpatil3134/SPI_Serial_Peripheral_Interface_Verilog_Modules",
+    "revision": "0da4e865fb717d6221977ba285118f9a97c6158b"
+  },
+  "top": "spi_top",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "VERSION.md"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spi_clgen.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/spi_defines.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spi_shift_reg.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spi_slave.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spi_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wishbone_master.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/wbspi_master.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "rtl": {
+    "include_dirs": [
+      "rtl"
+    ]
+  },
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of wb_clk_in"
+    }
+  },
+  "ports": [
+    {
+      "name": "wb_clk_in",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "wb_rst_in",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "wb_adr_in",
+      "direction": "in",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_sel_in",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wb_we_in",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_stb_in",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_cyc_in",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_ack_out",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_int_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_in",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "ss_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sclk_out",
+      "direction": "out",
+      "function": "clock"
+    },
+    {
+      "name": "mosi",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "miso",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "spi",
+    "wishbone"
+  ],
+  "known_issues": [
+    "The license (Creative Commons, non-commercial) restricts commercial use."
+  ]
+}

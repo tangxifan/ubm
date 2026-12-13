@@ -1,0 +1,68 @@
+{
+  "format_version": "1.0",
+  "name": "cf_ldpc",
+  "version": "0.1.0",
+  "description": "Low-density parity-check (LDPC) decoder, Gallager's \"A\" algorithm, hard decision, one iteration per clock cycle",
+  "license": "BSD-2-Clause",
+  "top": "cf_ldpc",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/cf_ldpc.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/cf_ldpc.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clock_c"
+    }
+  },
+  "ports": [
+    {
+      "name": "clock_c",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "start_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "message_i",
+      "direction": "in",
+      "width": 20,
+      "function": "data"
+    },
+    {
+      "name": "valid_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "message_o",
+      "direction": "out",
+      "width": 20,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "coding",
+    "ldpc",
+    "combinational-heavy"
+  ],
+  "known_issues": [
+    "The file has 103 modules cf_ldpc_1 to cf_ldpc_103 next to the top; the design is large for its one file."
+  ]
+}

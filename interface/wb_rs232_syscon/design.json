@@ -1,0 +1,137 @@
+{
+  "format_version": "1.0",
+  "name": "wb_rs232_syscon",
+  "version": "0.1.0",
+  "description": "RS-232 to Wishbone bridge and system controller",
+  "license": "LGPL-2.1-or-later",
+  "top": "rs232_syscon",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "README.txt"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/auto_baud_with_tracking.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rs232_syscon.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serial.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/wb_rs232_syscon.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "ack_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "err_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "master_bg_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "master_adr_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "master_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "master_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "rs232_rxd_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dat_io",
+      "direction": "inout",
+      "function": "data"
+    },
+    {
+      "name": "rst_o",
+      "direction": "out",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "master_br_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "stb_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "cyc_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "adr_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "we_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rs232_txd_o",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "uart",
+    "wishbone"
+  ]
+}

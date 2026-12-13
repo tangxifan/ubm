@@ -1,0 +1,143 @@
+{
+  "format_version": "1.0",
+  "name": "wbqspiflash",
+  "version": "0.1.0",
+  "description": "Wishbone-controlled quad-SPI flash controller",
+  "license": "GPL-3.0-or-later AND LGPL-3.0-or-later",
+  "top": "wbqspiflash",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/eqspiflash.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/flashconfig.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/lleqspi.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/llqspi.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wbqspiflash.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/wbqspiflash.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of i_clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "i_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_wb_cyc",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_data_stb",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_ctrl_stb",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_we",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_addr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_wb_ack",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_stall",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_data",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_qspi_sck",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_qspi_cs_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_qspi_mod",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "o_qspi_dat",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "i_qspi_dat",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "o_interrupt",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "spi",
+    "flash",
+    "wishbone"
+  ],
+  "known_issues": [
+    "Some files are under the GPL, others under the LGPL (3.0 or later); the license is both."
+  ]
+}

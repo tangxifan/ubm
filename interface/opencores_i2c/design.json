@@ -1,0 +1,177 @@
+{
+  "format_version": "1.0",
+  "name": "opencores_i2c",
+  "version": "0.1.0",
+  "description": "WISHBONE revB.2 I2C master controller (OpenCores i2c)",
+  "license": "LicenseRef-opencores-herveille",
+  "origin": {
+    "source": "opencores",
+    "url": "https://opencores.org/projects/i2c"
+  },
+  "top": "i2c_master_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/i2c_master_bit_ctrl.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/i2c_master_byte_ctrl.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/i2c_master_defines.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/i2c_master_top.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/i2c_slave_model.v",
+      "top": "tst_bench_top",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/spi_slave_model.v",
+      "top": "tst_bench_top",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/tst_bench_top.v",
+      "top": "tst_bench_top",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/wb_master_model.v",
+      "top": "tst_bench_top",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/opencores_i2c.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "rtl": {
+    "include_dirs": [
+      "rtl"
+    ]
+  },
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of wb_clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "wb_clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "wb_rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "arst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "wb_adr_i",
+      "direction": "in",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "wb_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_inta_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "scl_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "scl_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "scl_padoen_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sda_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "sda_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sda_padoen_o",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "i2c",
+    "wishbone"
+  ]
+}

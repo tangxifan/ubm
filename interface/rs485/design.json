@@ -1,0 +1,147 @@
+{
+  "format_version": "1.0",
+  "name": "rs485",
+  "version": "0.1.0",
+  "description": "RS-485 interface with HDLC framing: receives a serial byte stream at 9600 baud, inserts and removes zero bits, checks the CRC, and sends HDLC frames",
+  "license": "LicenseRef-rs485-unspecified",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/baseli/RS-485"
+  },
+  "top": "rs_top",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "VERSION.md"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/clkdiv.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/clkdiv_9600.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/crccheck.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/deletezero.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/hdlc_recivedata.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/hdlc_senddata.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/insertzero.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rs_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rsrx.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rstx.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rx.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/tx.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "testbench/deletezero_tb.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "testbench/hdlc_recivedata_tb.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "testbench/hdlc_senddata_tb.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "testbench/insertzero_tb.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/rs_top_tb.v",
+      "top": "rs_top_tb",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/rs485.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk50"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk50",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "rx",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tx",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "data_error",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "crc_error",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "rs485",
+    "hdlc",
+    "crc"
+  ],
+  "known_issues": [
+    "The source carries no license text; LICENSE records that."
+  ]
+}

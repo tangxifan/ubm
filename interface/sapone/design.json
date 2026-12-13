@@ -1,0 +1,117 @@
+{
+  "format_version": "1.0",
+  "name": "sapone",
+  "version": "0.1.0",
+  "description": "SAP-1 simple-as-possible 8-bit computer",
+  "license": "MIT",
+  "top": "SAPone",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "Makefile"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ACC.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ADDSUB.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/BRegister.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/Controller.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/IR.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/MAR.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/OutputRegister.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/PC.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ROM.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/SAPone.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "test_sapone.py"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/testSAPone.v",
+      "top": "testSAPone",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/sapone.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "SAP_out",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "con",
+      "direction": "out",
+      "width": 12,
+      "function": "data"
+    },
+    {
+      "name": "bus",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "clr_",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    }
+  ],
+  "tags": [
+    "processor",
+    "8-bit",
+    "single-clock"
+  ]
+}

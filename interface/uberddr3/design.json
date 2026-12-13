@@ -1,0 +1,284 @@
+{
+  "format_version": "1.0",
+  "name": "uberddr3",
+  "version": "0.1.0",
+  "description": "DDR3 memory controller (UberDDR3)",
+  "license": "GPL-3.0-or-later",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/AngeloJacobo/UberDDR3"
+  },
+  "top": "ddr3_top",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "VERSION.md"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ddr3_controller.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ddr3_phy.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ddr3_top.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/uberddr3.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of i_controller_clk, i_ddr3_clk, i_ref_clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "i_controller_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_ddr3_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_ref_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_ddr3_clk_90",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_rst_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "i_wb_cyc",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_stb",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_we",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_addr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_data",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_sel",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_aux",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_stall",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_ack",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_err",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_data",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_aux",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "i_wb2_cyc",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb2_stb",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb2_we",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb2_addr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb2_data",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb2_sel",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_wb2_stall",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb2_ack",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb2_data",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_ddr3_clk_p",
+      "direction": "out",
+      "function": "clock"
+    },
+    {
+      "name": "o_ddr3_clk_n",
+      "direction": "out",
+      "function": "clock"
+    },
+    {
+      "name": "o_ddr3_reset_n",
+      "direction": "out",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "o_ddr3_cke",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_ddr3_cs_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_ddr3_ras_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_ddr3_cas_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_ddr3_we_n",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_ddr3_addr",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_ddr3_ba_addr",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "io_ddr3_dq",
+      "direction": "inout",
+      "function": "data"
+    },
+    {
+      "name": "io_ddr3_dqs",
+      "direction": "inout",
+      "function": "data"
+    },
+    {
+      "name": "io_ddr3_dqs_n",
+      "direction": "inout",
+      "function": "data"
+    },
+    {
+      "name": "o_ddr3_dm",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_ddr3_odt",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_calib_complete",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_debug1",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "i_user_self_refresh",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "uart_tx",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "memory-controller",
+    "ddr3"
+  ],
+  "known_issues": [
+    "ddr3_phy instantiates Xilinx 7-series primitives (OSERDESE2, IDELAYCTRL and others), which Icarus Verilog does not know and a device without them cannot map."
+  ]
+}

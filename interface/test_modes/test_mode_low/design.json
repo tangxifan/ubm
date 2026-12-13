@@ -1,0 +1,80 @@
+{
+  "format_version": "1.0",
+  "name": "test_mode_low",
+  "version": "0.1.0",
+  "description": "Small test design for the operating modes of an architecture",
+  "license": "MIT",
+  "top": "test_mode_low",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "Makefile"
+    },
+    {
+      "type": "activity",
+      "path": "test_mode_low.act"
+    },
+    {
+      "type": "netlist",
+      "path": "test_mode_low.blif"
+    },
+    {
+      "type": "rtl",
+      "path": "test_mode_low.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "test_test_mode_low.py"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/test_mode_low.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "a",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "b",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "out",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "test-modes",
+    "single-clock"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "format_version": "1.0",
+  "name": "wbscope",
+  "version": "0.1.0",
+  "description": "Wishbone-controlled logic analyzer (scope) core",
+  "license": "GPL-3.0-or-later",
+  "top": "wbscope",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/axi4lscope.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wbscopc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wbscope.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/wbscope.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of i_data_clk, i_wb_clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "i_data_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_ce",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_trigger",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "i_wb_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_wb_cyc",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_stb",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_we",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_addr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_wb_ack",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_stall",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_data",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_interrupt",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "debug",
+    "wishbone"
+  ]
+}

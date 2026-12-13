@@ -1,0 +1,108 @@
+{
+  "format_version": "1.0",
+  "name": "verilog_spi",
+  "version": "0.1.0",
+  "description": "SPI master and slave (verilog_spi): all four modes, inverted data order, custom word size",
+  "license": "LGPL-2.1-only",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/janschiefer/verilog_spi",
+    "revision": "b7ecd170f107e060fb57e267755bde7228b71fe9"
+  },
+  "top": "fpga_top",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "VERSION.md"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/clock_divider.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/neg_edge_det.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/pos_edge_det.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spi2.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spi_module.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/testbench.v",
+      "top": "testbench_spi",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/verilog_spi.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of WF_CLK, SIGNAL_CLOCK_IN"
+    }
+  },
+  "ports": [
+    {
+      "name": "WF_CLK",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "SIGNAL_CLOCK_OUT",
+      "direction": "out",
+      "function": "clock"
+    },
+    {
+      "name": "SIGNAL_SS_OUT",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "SIGNAL_DATA_OUT",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "SIGNAL_CLOCK_IN",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "SIGNAL_SS_IN",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "SIGNAL_DATA_IN",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "TEST_SIGNAL_OUT",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "spi"
+  ]
+}

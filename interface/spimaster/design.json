@@ -1,0 +1,189 @@
+{
+  "format_version": "1.0",
+  "name": "spimaster",
+  "version": "0.1.0",
+  "description": "SPI master for SD cards with a WISHBONE bus interface",
+  "license": "LGPL-2.1-or-later",
+  "top": "spiMaster",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/ctrlStsRegBI.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/initSD.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/readWriteSDBlock.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/readWriteSPIWireData.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sendCmd.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sm_RxFifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sm_RxFifoBI.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sm_TxFifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sm_TxFifoBI.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sm_dpMem_dc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sm_fifoRTL.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spiCtrl.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spiMaster.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spiMasterWishBoneBI.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/spiMaster_defines.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spiTxRxData.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/testCase0.v",
+      "top": "testHarness",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/testHarness.v",
+      "top": "testHarness",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/spimaster.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "rtl": {
+    "include_dirs": [
+      "rtl"
+    ]
+  },
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "address_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "data_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "data_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "strobe_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "spiSysClk",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "spiClkOut",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "spiDataIn",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "spiDataOut",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "spiCS_n",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "spi",
+    "sd-card",
+    "wishbone"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "format_version": "1.0",
+  "name": "fpga_can",
+  "version": "0.1.0",
+  "description": "CAN bus controller (FPGA-CAN)",
+  "license": "GPL-3.0-only",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/WangXuan95/FPGA-CAN",
+    "revision": "5fe9d439215f4c488aae8e378a8e5287857dc0fc"
+  },
+  "top": "can_top",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "VERSION.md"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/can_level_bit.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/can_level_packet.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/can_top.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/tb_can_top.v",
+      "top": "tb_can_top",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/fpga_can.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "rstn",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "can_rx",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "can_tx",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tx_valid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tx_ready",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tx_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rx_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_last",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rx_data",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "rx_id",
+      "direction": "out",
+      "width": 29,
+      "function": "data"
+    },
+    {
+      "name": "rx_ide",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "can"
+  ]
+}

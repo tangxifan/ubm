@@ -1,0 +1,118 @@
+{
+  "format_version": "1.0",
+  "name": "opencores_spi",
+  "version": "0.1.0",
+  "description": "SPI master and slave pair with a testbench that connects them (OpenCores spi)",
+  "license": "LGPL-2.1-or-later",
+  "origin": {
+    "source": "opencores",
+    "url": "https://opencores.org/projects/spi"
+  },
+  "top": "spi_master",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/spi_master.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spi_slave.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/TB_SPI_MasSlv.v",
+      "top": "TB_SPI_MasSlv",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/opencores_spi.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "rstb",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "mlb",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "start",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tdat",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "cdiv",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "din",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "ss",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sck",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dout",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "done",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rdata",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "spi"
+  ],
+  "known_issues": [
+    "The file set also has spi_slave; the top is the master, and the testbench connects both."
+  ]
+}

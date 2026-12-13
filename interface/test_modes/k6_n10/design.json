@@ -1,0 +1,158 @@
+{
+  "format_version": "1.0",
+  "name": "k6_n10",
+  "version": "0.1.0",
+  "description": "Test design for the operating modes of a K6 N10 architecture: adder and shift register modes",
+  "license": "MIT",
+  "top": "test_modes",
+  "files": [
+    {
+      "type": "activity",
+      "path": "K6N10_test_modes.act"
+    },
+    {
+      "type": "netlist",
+      "path": "K6N10_test_modes.blif"
+    },
+    {
+      "type": "rtl",
+      "path": "K6N10_test_modes.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "Makefile"
+    },
+    {
+      "type": "extra_files",
+      "path": "test_k6n10_test_modes.py"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/k6_n10.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "a_0",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "a_1",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "a_2",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "a_3",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "b_0",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "b_1",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "b_2",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "b_3",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "cin",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "e",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "f",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "g",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "sum_0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sum_1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sum_2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sum_3",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "cout",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "x",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "y",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "z",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "test-modes",
+    "single-clock"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "format_version": "1.0",
+  "name": "rtcclock",
+  "version": "0.1.0",
+  "description": "Wishbone-controlled real-time clock with alarm, count-down timer, stopwatch and variable time frequency",
+  "license": "GPL-3.0-or-later",
+  "top": "rtcclock",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/hexmap.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rtcclock.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rtcdate.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rtcgps.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rtclight.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/rtcclock.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of i_clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "i_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_wb_cyc",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_stb",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_we",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_addr",
+      "direction": "in",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "i_wb_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_data",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_sseg",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_led",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "o_interrupt",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_ppd",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "i_hack",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "clock",
+    "wishbone"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "format_version": "1.0",
+  "name": "sockit_owm",
+  "version": "0.1.0",
+  "description": "1-Wire (Dallas/Maxim) master with a bus interface",
+  "license": "LGPL-3.0-or-later",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/jeras/sockit_owm"
+  },
+  "top": "sockit_owm",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "README"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sockit_owm.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wishbone2bus.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/onewire_slave_model.v",
+      "top": "onewire_tb",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/onewire_tb.v",
+      "top": "onewire_tb",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/sockit_owm.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "bus_ren",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bus_wen",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bus_adr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bus_wdt",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "bus_rdt",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "bus_irq",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "owr_p",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "owr_e",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "owr_i",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "1-wire"
+  ]
+}

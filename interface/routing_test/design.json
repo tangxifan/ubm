@@ -1,0 +1,88 @@
+{
+  "format_version": "1.0",
+  "name": "routing_test",
+  "version": "0.1.0",
+  "description": "Three registered inputs routed to three outputs, a small design for testing the routing of a device",
+  "license": "MIT",
+  "top": "routing_test",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "Makefile"
+    },
+    {
+      "type": "activity",
+      "path": "routing_test.act"
+    },
+    {
+      "type": "netlist",
+      "path": "routing_test.blif"
+    },
+    {
+      "type": "rtl",
+      "path": "routing_test.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "test_routing_test.py"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/routing_test.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "IN0",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "IN1",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "IN2",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "OUT0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "OUT1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "OUT2",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "routing-test",
+    "single-clock"
+  ]
+}

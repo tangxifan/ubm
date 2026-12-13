@@ -1,0 +1,197 @@
+{
+  "format_version": "1.0",
+  "name": "wbi2c",
+  "version": "0.1.0",
+  "description": "Wishbone-controlled I2C master (ZipCPU wbi2c)",
+  "license": "GPL-3.0-or-later",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/ZipCPU/wbi2c",
+    "revision": "2bca73c89ae0076b65a3e4570a6d8a7976a1cb0e"
+  },
+  "top": "wbi2cmaster",
+  "files": [
+    {
+      "type": "extra_files",
+      "path": "VERSION.md"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axili2ccpu.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axiluart.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/axisi2c.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/lli2cm.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rxuart.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/rxuartlite.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/skidbuffer.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/txuart.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/txuartlite.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ufifo.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wbi2ccpu.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wbi2cmaster.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "rtl/wbi2cslave.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wbuart-insert.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/wbuart.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/wbi2c.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of i_clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "i_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "i_wb_cyc",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_stb",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_we",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_addr",
+      "direction": "in",
+      "width": 6,
+      "function": "data"
+    },
+    {
+      "name": "i_wb_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "i_wb_sel",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "o_wb_stall",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_ack",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_data",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "i_i2c_scl",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_i2c_sda",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_i2c_scl",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_i2c_sda",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_int",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_dbg",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "i2c",
+    "wishbone"
+  ],
+  "known_issues": [
+    "wbi2cslave has the parameter INITIAL_MEM that names a file for $readmemh; the file is listed as extra_files because the top does not instantiate wbi2cslave, and check cannot follow that read."
+  ]
+}

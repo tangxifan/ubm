@@ -1,0 +1,144 @@
+{
+  "format_version": "1.0",
+  "name": "opencores_simple_spi",
+  "version": "0.1.0",
+  "description": "WISHBONE-compatible simple SPI master controller (OpenCores simple_spi)",
+  "license": "LicenseRef-opencores-herveille",
+  "origin": {
+    "source": "opencores",
+    "url": "https://opencores.org/projects/simple_spi"
+  },
+  "top": "simple_spi_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/fifo4.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/simple_spi_top.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/spi_slave_model.v",
+      "top": "tst_bench_top",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/tst_bench_top.v",
+      "top": "tst_bench_top",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/wb_master_model.v",
+      "top": "tst_bench_top",
+      "stage": "functional"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/opencores_simple_spi.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "rtl": {
+    "include_dirs": [
+      "rtl",
+      "testbench"
+    ]
+  },
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "adr_i",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dat_i",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "dat_o",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "inta_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sck_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mosi_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "miso_i",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "spi",
+    "wishbone"
+  ]
+}

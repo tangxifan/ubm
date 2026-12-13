@@ -1,0 +1,133 @@
+{
+  "format_version": "1.0",
+  "name": "k4_n4",
+  "version": "0.1.0",
+  "description": "Test design for the operating modes of a K4 N4 architecture",
+  "license": "MIT",
+  "top": "K4n4_test",
+  "files": [
+    {
+      "type": "activity",
+      "path": "K4N4_test_modes.act"
+    },
+    {
+      "type": "netlist",
+      "path": "K4N4_test_modes.blif"
+    },
+    {
+      "type": "rtl",
+      "path": "K4N4_test_modes.v"
+    },
+    {
+      "type": "extra_files",
+      "path": "Makefile"
+    },
+    {
+      "type": "extra_files",
+      "path": "test_k4n4_test_modes.py"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/k4_n4.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "a",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "b",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "c",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "XOR",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "XNOR",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "AND",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "NAND",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "OR",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "NOR",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "XOR_sync",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "XNOR_sync",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "AND_sync",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "NAND_sync",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "OR_sync",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "NOR_sync",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "test-modes",
+    "single-clock"
+  ]
+}

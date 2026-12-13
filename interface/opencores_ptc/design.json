@@ -1,0 +1,169 @@
+{
+  "format_version": "1.0",
+  "name": "opencores_ptc",
+  "version": "0.1.0",
+  "description": "WISHBONE-compatible PWM, timer and counter core (OpenCores ptc)",
+  "license": "LGPL-2.1-or-later",
+  "origin": {
+    "source": "opencores",
+    "url": "https://opencores.org/projects/ptc"
+  },
+  "top": "ptc_top",
+  "files": [
+    {
+      "type": "rtl_other",
+      "path": "rtl/ptc_defines.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ptc_top.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/clkrst.v",
+      "top": "tb_top",
+      "stage": "functional"
+    },
+    {
+      "type": "rtl_other",
+      "path": "testbench/tb_defines.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/tb_tasks.v",
+      "top": "tb_top",
+      "stage": "functional"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/tb_top.v",
+      "top": "tb_top",
+      "stage": "functional"
+    },
+    {
+      "type": "rtl_other",
+      "path": "testbench/timescale.v"
+    },
+    {
+      "type": "testbench",
+      "path": "testbench/wb_master.v",
+      "top": "tb_top",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/opencores_ptc.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "rtl": {
+    "include_dirs": [
+      "rtl",
+      "testbench"
+    ]
+  },
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of wb_clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "wb_clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "wb_rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "wb_cyc_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_adr_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_sel_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "wb_we_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_stb_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wb_dat_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "wb_ack_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_err_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wb_inta_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "gate_clk_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "capt_pad_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pwm_pad_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "oen_padoen_o",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "interface",
+    "pwm",
+    "timer",
+    "wishbone"
+  ]
+}
