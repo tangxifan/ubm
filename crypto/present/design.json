@@ -1,0 +1,86 @@
+{
+  "format_version": "1.0",
+  "name": "present",
+  "version": "0.1.0",
+  "description": "PRESENT-80 lightweight block cipher, iterative, one round per clock, on-the-fly key schedule",
+  "license": "MIT",
+  "top": "present80",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/present80.v"
+    },
+    {
+      "type": "testbench",
+      "path": "tb/present80_tb.v",
+      "top": "present80_tb",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/present.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "start",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "key",
+      "direction": "in",
+      "width": 80,
+      "function": "data"
+    },
+    {
+      "name": "pt",
+      "direction": "in",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "ct",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "done",
+      "direction": "out",
+      "function": "other"
+    }
+  ],
+  "tags": [
+    "crypto",
+    "cipher",
+    "lightweight",
+    "sbox",
+    "single-clock"
+  ]
+}

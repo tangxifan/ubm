@@ -1,0 +1,86 @@
+{
+  "format_version": "1.0",
+  "name": "speck",
+  "version": "0.1.0",
+  "description": "Speck128/128 block cipher, iterative, one round per clock, on-the-fly key schedule",
+  "license": "MIT",
+  "top": "speck128_128",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/speck128_128.v"
+    },
+    {
+      "type": "testbench",
+      "path": "tb/speck128_128_tb.v",
+      "top": "speck128_128_tb",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/speck.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "start",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "key",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "pt",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "ct",
+      "direction": "out",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "done",
+      "direction": "out",
+      "function": "other"
+    }
+  ],
+  "tags": [
+    "crypto",
+    "cipher",
+    "lightweight",
+    "arx",
+    "single-clock"
+  ]
+}
