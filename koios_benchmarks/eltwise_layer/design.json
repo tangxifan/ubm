@@ -1,0 +1,144 @@
+{
+  "format_version": "1.0",
+  "name": "eltwise_layer",
+  "version": "0.1.0",
+  "description": "Element-wise layer",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "eltwise_layer",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/eltwise_layer.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/eltwise_layer.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk, clk_mem"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "clk_mem",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "resetn",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "pe_resetn",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "PADDR",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PWRITE",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PSEL",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PENABLE",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PWDATA",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PRDATA",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "PREADY",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "scalar_inp",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mode",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "op",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "bram_select",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "bram_addr_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bram_rdata_ext",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "bram_wdata_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bram_we_ext",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "koios",
+    "eltwise"
+  ],
+  "known_issues": [
+    "The RTL has the macros complex_dsp and hard_mem (VTR's flow defines them with an include file): when defined, it instantiates architecture-specific hard DSP and memory blocks; as copied here, neither is defined and the design is plain RTL."
+  ]
+}

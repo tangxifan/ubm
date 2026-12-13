@@ -1,0 +1,112 @@
+{
+  "format_version": "1.0",
+  "name": "attention_layer",
+  "version": "0.1.0",
+  "description": "Attention layer of a transformer network",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "attention_layer",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/attention_layer.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/attention_layer.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "start",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "q_rd_addr",
+      "direction": "in",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "k_rd_addr",
+      "direction": "in",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "v_rd_addr",
+      "direction": "in",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "wren_qkv_ext",
+      "direction": "in",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "address_ext",
+      "direction": "in",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "data_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "out_rd_addr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "out_part1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "out_part2",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "koios",
+    "attention",
+    "transformer"
+  ],
+  "known_issues": [
+    "The RTL has the macros complex_dsp and hard_mem (VTR's flow defines them with an include file): when defined, it instantiates architecture-specific hard DSP and memory blocks; as copied here, neither is defined and the design is plain RTL."
+  ]
+}

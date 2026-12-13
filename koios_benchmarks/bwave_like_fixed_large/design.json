@@ -1,0 +1,78 @@
+{
+  "format_version": "1.0",
+  "name": "bwave_like_fixed_large",
+  "version": "0.1.0",
+  "description": "Brainwave-like neural processing unit, fixed-point, large configuration",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "NPU",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/bwave_like.fixed.large.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/bwave_like_fixed_large.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "reset_npu",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "output_data_DRAM",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dram_addr",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dram_write_enable",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "get_instr",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    }
+  ],
+  "tags": [
+    "koios",
+    "npu",
+    "fixed-point",
+    "large"
+  ],
+  "known_issues": [
+    "The RTL has the macros complex_dsp and hard_mem (VTR's flow defines them with an include file): when defined, it instantiates architecture-specific hard DSP and memory blocks; as copied here, neither is defined and the design is plain RTL."
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "format_version": "1.0",
+  "name": "lstm",
+  "version": "0.1.0",
+  "description": "LSTM layer",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/lstm.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/lstm.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "start",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "start_addr",
+      "direction": "in",
+      "width": 7,
+      "function": "data"
+    },
+    {
+      "name": "end_addr",
+      "direction": "in",
+      "width": 7,
+      "function": "data"
+    },
+    {
+      "name": "wren_a",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wdata_u",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wdata_v",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "wdata_b",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "ht_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ht_out",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "cycle_complete",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "Done",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "koios",
+    "lstm",
+    "rnn"
+  ],
+  "known_issues": [
+    "The RTL has the macros complex_dsp and hard_mem (VTR's flow defines them with an include file): when defined, it instantiates architecture-specific hard DSP and memory blocks; as copied here, neither is defined and the design is plain RTL."
+  ]
+}

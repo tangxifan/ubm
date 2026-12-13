@@ -1,0 +1,102 @@
+{
+  "format_version": "1.0",
+  "name": "reduction_layer",
+  "version": "0.1.0",
+  "description": "Reduction layer",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "reduction_layer",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/reduction_layer.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/reduction_layer.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "resetn",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "start",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "start_addr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "end_addr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "reduction_type",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "bram_in_we",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bram_in_wdata_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bram_in_addr_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "reduced_out",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "done",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "koios",
+    "reduction"
+  ],
+  "known_issues": [
+    "The RTL has the macros complex_dsp and hard_mem (VTR's flow defines them with an include file): when defined, it instantiates architecture-specific hard DSP and memory blocks; as copied here, neither is defined and the design is plain RTL."
+  ]
+}

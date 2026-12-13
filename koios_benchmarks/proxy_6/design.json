@@ -1,0 +1,70 @@
+{
+  "format_version": "1.0",
+  "name": "proxy_6",
+  "version": "0.1.0",
+  "description": "Synthetic proxy benchmark 6, made by the koios_proxy_benchmarks generator",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/proxy.6.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/proxy_6.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "top_inp",
+      "direction": "in",
+      "width": 603,
+      "function": "data"
+    },
+    {
+      "name": "top_outp",
+      "direction": "out",
+      "width": 420,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "koios",
+    "proxy",
+    "synthetic",
+    "large"
+  ],
+  "known_issues": [
+    "The RTL has the macros complex_dsp and hard_mem (VTR's flow defines them with an include file): when defined, it instantiates architecture-specific hard DSP and memory blocks; as copied here, neither is defined and the design is plain RTL."
+  ]
+}

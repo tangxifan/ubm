@@ -1,0 +1,310 @@
+{
+  "format_version": "1.0",
+  "name": "clstm_like_small",
+  "version": "0.1.0",
+  "description": "C-LSTM-like accelerator (block-circulant LSTM), small configuration",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "C_LSTM_datapath",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/clstm_like.small.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/clstm_like_small.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "wdata_stage1",
+      "direction": "in",
+      "width": 162,
+      "function": "data"
+    },
+    {
+      "name": "wen_stage1",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "wdata_stage2",
+      "direction": "in",
+      "width": 288,
+      "function": "data"
+    },
+    {
+      "name": "wen_stage2",
+      "direction": "in",
+      "width": 7,
+      "function": "data"
+    },
+    {
+      "name": "wdata_stage3",
+      "direction": "in",
+      "width": 162,
+      "function": "data"
+    },
+    {
+      "name": "wen_stage3",
+      "direction": "in",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_0",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_1",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_2",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_3",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_4",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_5",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_6",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_7",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_8",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_9",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_10",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_11",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_12",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_13",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_14",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_X_data_15",
+      "direction": "in",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "i_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_valid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "start_compute",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_0",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_1",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_2",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_3",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_4",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_5",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_6",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_7",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_8",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_9",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_10",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_11",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_12",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_13",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_14",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_Yt_0_15",
+      "direction": "out",
+      "width": 18,
+      "function": "data"
+    },
+    {
+      "name": "o_ready",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "koios",
+    "lstm",
+    "rnn"
+  ],
+  "known_issues": [
+    "The RTL has the macros complex_dsp and hard_mem (VTR's flow defines them with an include file): when defined, it instantiates architecture-specific hard DSP and memory blocks; as copied here, neither is defined and the design is plain RTL."
+  ]
+}

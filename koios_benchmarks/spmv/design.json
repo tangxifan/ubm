@@ -1,0 +1,138 @@
+{
+  "format_version": "1.0",
+  "name": "spmv",
+  "version": "0.1.0",
+  "description": "Sparse matrix-vector multiplication",
+  "license": "MIT AND LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "spmv",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/spmv.v"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/timescale.v",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/spmv.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "rtl": {
+    "include_dirs": [
+      "rtl"
+    ]
+  },
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "dout",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "done_reg",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mat_val_din",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "col_id_din",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "row_id_din",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mat_val_wren",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "col_id_wren",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "row_id_wren",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mat_val_addr_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "col_id_addr_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "row_id_addr_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "vector_din",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "vector_wren",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "vector_addr_ext",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "koios",
+    "spmv",
+    "sparse"
+  ],
+  "known_issues": [
+    "rtl/timescale.v is not in the upstream copy: the RTL includes timescale.v and the VTR repository does not hold it. It was added with the OpenCores convention 1ns / 10ps.",
+    "The RTL has the macros complex_dsp and hard_mem (VTR's flow defines them with an include file): when defined, it instantiates architecture-specific hard DSP and memory blocks; as copied here, neither is defined and the design is plain RTL."
+  ]
+}

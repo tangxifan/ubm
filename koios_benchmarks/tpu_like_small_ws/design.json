@@ -1,0 +1,143 @@
+{
+  "format_version": "1.0",
+  "name": "tpu_like_small_ws",
+  "version": "0.1.0",
+  "description": "TPU-like systolic array, small, weight-stationary",
+  "license": "MIT",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/tpu_like.small.ws.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/tpu_like_small_ws.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk, clk_mem"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "clk_mem",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "resetn",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "PADDR",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PWRITE",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PSEL",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PENABLE",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PWDATA",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "PRDATA",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "PREADY",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "bram_addr_a_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bram_rdata_a_ext",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "bram_wdata_a_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bram_we_a_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bram_addr_b_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bram_rdata_b_ext",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "bram_wdata_b_ext",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "bram_we_b_ext",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "koios",
+    "tpu",
+    "systolic-array"
+  ],
+  "known_issues": [
+    "The RTL has the macros complex_dsp and hard_mem (VTR's flow defines them with an include file): when defined, it instantiates architecture-specific hard DSP and memory blocks; as copied here, neither is defined and the design is plain RTL."
+  ]
+}
