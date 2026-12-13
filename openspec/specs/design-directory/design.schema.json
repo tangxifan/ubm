@@ -1,0 +1,723 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "design.schema.json",
+  "title": "design",
+  "description": "The manifest design.json of a design directory, format 1.x (spec.md in this directory). It checks what a schema can say: types, patterns, lists of values and the fields that a type of file needs. Suffixes are compared without regard to case (a pattern lists both cases of each letter, as JSON Schema has no flag for it). Unknown fields are accepted, because a checker accepts a higher minor version and warns (R-2). What a schema cannot say is left to a checker: that name equals the directory (R-3), that paths exist, stay inside and differ in more than case (R-4), the syntax of the license expression (R-8), the device fields below the root (R-14), unique labels (R-25), that the tops are declared (R-5, R-19), the reads of the sources (R-7, R-22), the variables (R-13), sizes (R-26) and checksums (R-27).",
+  "type": "object",
+  "required": [
+    "format_version",
+    "name",
+    "license",
+    "top",
+    "files"
+  ],
+  "properties": {
+    "format_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "major.minor (R-2)"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-zA-Z0-9_]*$",
+      "description": "Equal to the name of the directory (R-3)"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$",
+      "description": "A semantic version of the content of the design (R-16)"
+    },
+    "description": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "description": "An SPDX identifier, or LicenseRef-<name> with the text in LICENSE (R-8)"
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      },
+      "description": "Where a copied design comes from (R-9)"
+    },
+    "top": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The top module (R-5), required also in a design with a netlist and no rtl"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/file"
+      },
+      "allOf": [
+        {
+          "description": "At least one rtl or one netlist (R-10)",
+          "anyOf": [
+            {
+              "contains": {
+                "$ref": "#/$defs/is_rtl"
+              }
+            },
+            {
+              "contains": {
+                "$ref": "#/$defs/is_netlist"
+              }
+            }
+          ]
+        },
+        {
+          "description": "One context file at most (R-43)",
+          "contains": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "context"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        }
+      ]
+    },
+    "rtl": {
+      "type": "object",
+      "properties": {
+        "include_dirs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "defines": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]*$"
+          },
+          "description": "NAME: value; a name is a Verilog identifier, a value has letters, digits and _, and an empty value defines the name with no value (R-11)"
+        }
+      }
+    },
+    "design_constraints": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "default"
+        ],
+        "properties": {
+          "default": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "The variables that the sdc files use as $name (R-13)"
+    },
+    "needs": {
+      "type": "object",
+      "properties": {
+        "min_lut_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "features": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "bram",
+              "dsp",
+              "carry"
+            ]
+          }
+        }
+      },
+      "description": "Advice about what the design needs from a device (R-12)"
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "direction",
+          "function"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "direction": {
+            "enum": [
+              "in",
+              "out",
+              "inout"
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "function": {
+            "enum": [
+              "clock",
+              "reset",
+              "data",
+              "enable",
+              "other"
+            ]
+          },
+          "active": {
+            "enum": [
+              "high",
+              "low"
+            ]
+          },
+          "async": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "Descriptive context for agents (R-40)"
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "description": "At most 8 short labels (R-41)"
+    },
+    "known_issues": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "description": "(R-42)"
+    },
+    "hierarchy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "module",
+          "purpose"
+        ],
+        "properties": {
+          "module": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "The key submodules (R-42)"
+    }
+  },
+  "not": {
+    "description": "A manifest does not name a device or a device package (R-14)",
+    "anyOf": [
+      {
+        "required": [
+          "device"
+        ]
+      },
+      {
+        "required": [
+          "device_package"
+        ]
+      }
+    ]
+  },
+  "$defs": {
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\~][^\\\\]*$",
+      "not": {
+        "pattern": "(^|/)\\.\\.(/|$)"
+      },
+      "description": "Relative, inside the design directory, with / as the separator and no .. part (R-4)"
+    },
+    "is_rtl": {
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "rtl"
+        }
+      }
+    },
+    "is_netlist": {
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "netlist"
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "type",
+        "path"
+      ],
+      "properties": {
+        "type": {
+          "anyOf": [
+            {
+              "enum": [
+                "rtl",
+                "rtl_other",
+                "rtl_include",
+                "netlist",
+                "testbench",
+                "stimulus",
+                "mem_init",
+                "sdc",
+                "pin_constraints",
+                "placement_constraints",
+                "repack_constraints",
+                "activity",
+                "doc",
+                "context",
+                "extra_files"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x_.+"
+            }
+          ],
+          "description": "A type of R-20, or a custom one that starts with x_"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "rtl"
+              }
+            },
+            "not": {
+              "required": [
+                "language"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([vV]|[sS][vV]|[vV][hH][dD]|[vV][hH][dD][lL])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "rtl"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "language": {
+                "enum": [
+                  "verilog",
+                  "systemverilog",
+                  "vhdl"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "rtl_include"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([vV][hH]|[sS][vV][hH])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "netlist"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([bB][lL][iI][fF]|[eE][bB][lL][iI][fF]|[eE][dD][iI][fF])$"
+              },
+              "label": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+              },
+              "made_from": {
+                "type": "object",
+                "properties": {
+                  "tool": {
+                    "type": "string"
+                  },
+                  "lut_size": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "testbench"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "top"
+            ],
+            "properties": {
+              "top": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stage": {
+                "enum": [
+                  "functional",
+                  "post_layout"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "mem_init"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "format",
+              "used_by"
+            ],
+            "properties": {
+              "format": {
+                "enum": [
+                  "hex",
+                  "bin",
+                  "mem",
+                  "mif"
+                ]
+              },
+              "used_by": {
+                "$ref": "#/$defs/path"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "sdc"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([sS][dD][cC])$"
+              },
+              "stage": {
+                "enum": [
+                  "synthesis",
+                  "implementation",
+                  "both"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "pin_constraints"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "format": {
+                "enum": [
+                  "xml",
+                  "csv",
+                  "pcf"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "pin_constraints"
+              },
+              "format": {
+                "const": "xml"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([xX][mM][lL])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "pin_constraints"
+              }
+            },
+            "not": {
+              "required": [
+                "format"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([xX][mM][lL])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type",
+              "format"
+            ],
+            "properties": {
+              "type": {
+                "const": "pin_constraints"
+              },
+              "format": {
+                "const": "csv"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([cC][sS][vV])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type",
+              "format"
+            ],
+            "properties": {
+              "type": {
+                "const": "pin_constraints"
+              },
+              "format": {
+                "const": "pcf"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([pP][cC][fF])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "placement_constraints"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([pP][lL][aA][cC][eE])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "repack_constraints"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([xX][mM][lL])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "activity"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([aA][cC][tT])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "context"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "\\.([mM][dD])$"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
