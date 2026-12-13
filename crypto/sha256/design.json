@@ -1,0 +1,131 @@
+{
+  "format_version": "1.0",
+  "name": "sha256",
+  "version": "0.1.0",
+  "description": "SHA-256 hash core with a 32-bit memory-mapped register interface (Secworks)",
+  "license": "BSD-2-Clause",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/secworks/sha256",
+    "revision": "ccb3c08a2e268dfffd14d0a9f3fc55bf36de2b48"
+  },
+  "top": "sha256",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/sha256_k_constants.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sha256_w_mem.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sha256_core.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sha256_final_padding.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sha256_core_with_final_padding.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/sha256.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/sha256.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "cs",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "we",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "address",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "write_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "read_data",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "error",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "crypto",
+    "hash",
+    "sha-2",
+    "single-clock"
+  ],
+  "hierarchy": [
+    {
+      "module": "sha256_core",
+      "purpose": "compression function and FSM"
+    },
+    {
+      "module": "sha256_final_padding",
+      "purpose": "message padding"
+    },
+    {
+      "module": "sha256_core_with_final_padding",
+      "purpose": "core with padding in front"
+    },
+    {
+      "module": "sha256_w_mem",
+      "purpose": "message schedule memory"
+    },
+    {
+      "module": "sha256_k_constants",
+      "purpose": "round constants"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "format_version": "1.0",
+  "name": "aes",
+  "version": "0.1.0",
+  "description": "AES block cipher core, 128/256-bit keys, iterative, encrypt and decrypt, with a 32-bit memory-mapped register interface (Secworks)",
+  "license": "BSD-2-Clause",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/secworks/aes",
+    "revision": "422caf0c7099b00fff748d903e5494812d4a1dde"
+  },
+  "top": "aes",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/aes_sbox.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes_inv_sbox.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes_key_mem.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes_encipher_block.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes_decipher_block.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes_core.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/aes.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/aes.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "cs",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "we",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "address",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "write_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "read_data",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "crypto",
+    "cipher",
+    "aes",
+    "single-clock"
+  ],
+  "hierarchy": [
+    {
+      "module": "aes_core",
+      "purpose": "top-level control of one block operation"
+    },
+    {
+      "module": "aes_key_mem",
+      "purpose": "key expansion and round key storage"
+    },
+    {
+      "module": "aes_encipher_block",
+      "purpose": "encryption rounds"
+    },
+    {
+      "module": "aes_decipher_block",
+      "purpose": "decryption rounds"
+    },
+    {
+      "module": "aes_sbox",
+      "purpose": "S-box"
+    },
+    {
+      "module": "aes_inv_sbox",
+      "purpose": "inverse S-box"
+    }
+  ]
+}
