@@ -1,0 +1,717 @@
+{
+  "format_version": "1.0",
+  "name": "ibex",
+  "version": "0.1.0",
+  "description": "Ibex, a small 32-bit RISC-V core (lowRISC), with its register file and the generic primitives of lowRISC prim",
+  "license": "Apache-2.0",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/lowRISC/ibex",
+    "revision": "741f02acd1a9dddf5d4ce04a7274b97a04b60264"
+  },
+  "top": "ibex_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_cheriot_pkg.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_pkg.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/prim/prim_util_pkg.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/prim/prim_mubi_pkg.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/prim/prim_secded_pkg.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/prim/prim_count_pkg.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/prim/prim_cipher_pkg.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/prim/prim_ram_1p_pkg.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_alu.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_compressed_decoder.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_controller.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_core.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_counter.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_cs_registers.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_csr.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_decoder.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_ex_block.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_fetch_fifo.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_id_stage.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_if_stage.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_load_store_unit.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_multdiv_fast.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_prefetch_buffer.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_register_file_ff.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_top.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/ibex_wb_stage.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/prim/prim_buf.sv"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/prim/prim_clock_gating.sv"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/include/prim_assert.sv"
+    },
+    {
+      "type": "rtl_include",
+      "path": "rtl/include/prim_assert_dummy_macros.svh"
+    },
+    {
+      "type": "rtl_include",
+      "path": "rtl/include/prim_assert_sec_cm.svh"
+    },
+    {
+      "type": "rtl_include",
+      "path": "rtl/include/prim_assert_standard_macros.svh"
+    },
+    {
+      "type": "rtl_include",
+      "path": "rtl/include/prim_assert_yosys_macros.svh"
+    },
+    {
+      "type": "rtl_other",
+      "path": "rtl/include/prim_flop_macros.sv"
+    },
+    {
+      "type": "rtl_include",
+      "path": "rtl/include/dv_fcov_macros.svh"
+    },
+    {
+      "type": "rtl_include",
+      "path": "rtl/include/formal_tb_frag.svh"
+    },
+    {
+      "type": "doc",
+      "path": "docs/NOTICE"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/ibex.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "rtl": {
+    "include_dirs": [
+      "rtl/include"
+    ]
+  },
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_ni",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "test_en_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "hart_id_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "boot_addr_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "trvk_heap_base_addr_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "instr_req_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "instr_gnt_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "instr_rvalid_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "instr_addr_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "instr_rdata_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "instr_rdata_intg_i",
+      "direction": "in",
+      "width": 7,
+      "function": "data"
+    },
+    {
+      "name": "instr_err_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "data_req_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "data_gnt_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "data_rvalid_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "data_we_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "data_be_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "data_addr_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "data_wdata_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "data_wdata_intg_o",
+      "direction": "out",
+      "width": 7,
+      "function": "data"
+    },
+    {
+      "name": "data_rdata_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "data_rdata_intg_i",
+      "direction": "in",
+      "width": 7,
+      "function": "data"
+    },
+    {
+      "name": "data_err_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "trvk_revbm_req_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "trvk_revbm_gnt_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "trvk_revbm_rvalid_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "trvk_revbm_addr_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "trvk_revbm_rdata_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "trvk_revbm_rdata_intg_i",
+      "direction": "in",
+      "width": 7,
+      "function": "data"
+    },
+    {
+      "name": "trvk_revbm_err_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "irq_software_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "irq_timer_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "irq_external_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "irq_fast_i",
+      "direction": "in",
+      "width": 15,
+      "function": "data"
+    },
+    {
+      "name": "irq_nm_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "scramble_key_valid_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "scramble_key_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "scramble_nonce_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "scramble_req_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "debug_req_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "double_fault_seen_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_order",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_insn",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_trap",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_halt",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_intr",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mode",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ixl",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs1_addr",
+      "direction": "out",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs2_addr",
+      "direction": "out",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs3_addr",
+      "direction": "out",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs1_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs2_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs3_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rd_addr",
+      "direction": "out",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rd_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_pc_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_pc_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_addr",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_rmask",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_wmask",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_is_cap",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_pre_mip",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_post_mip",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_nmi",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_nmi_int",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_debug_req",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_debug_mode",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_rf_wr_suppress",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_mcycle",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_ic_scr_key_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_irq_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_expanded_insn_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_expanded_insn",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ext_expanded_insn_last",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "alert_minor_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "alert_major_internal_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "alert_major_bus_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "core_sleep_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "scan_rst_ni",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "data_req_shadow_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "data_we_shadow_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "data_be_shadow_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "data_addr_shadow_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "data_wdata_shadow_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "data_wdata_intg_shadow_o",
+      "direction": "out",
+      "width": 7,
+      "function": "data"
+    },
+    {
+      "name": "instr_req_shadow_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "instr_addr_shadow_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "trvk_revbm_req_shadow_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "trvk_revbm_addr_shadow_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "processor",
+    "risc-v",
+    "32-bit",
+    "systemverilog",
+    "single-clock"
+  ],
+  "known_issues": [
+    "Only the files that the default parameters of ibex_top need are copied: fast multiplier and divider, flip-flop register file, no instruction cache, PMP, dummy instructions, lockstep or secure mode.",
+    "Another configuration needs more files of the Ibex repository (ibex_icache, ibex_pmp, ibex_lockstep, ibex_multdiv_slow, the other register files, the prim_secded and prim_ram_1p_scr files).",
+    "rtl/include/formal_tb_frag.svh comes from formal/data_ind_timing of the Ibex repository: ibex_multdiv_fast includes it under `ifdef FORMAL, and the design directory format needs the included file.",
+    "The prim files are the generic implementations (prim_generic); a device may need its own clock gate and flip-flops."
+  ]
+}
