@@ -1,0 +1,202 @@
+{
+  "format_version": "1.0",
+  "name": "picosoc",
+  "version": "0.1.0",
+  "description": "PicoSoC, a small RISC-V system on chip around PicoRV32: a UART, a memory-mapped SPI flash controller and an on-chip RAM",
+  "license": "ISC",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/YosysHQ/picorv32",
+    "revision": "ef203c2b0a3fb793280f5114941416c425c5b461"
+  },
+  "top": "picosoc",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/picosoc.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/simpleuart.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/spimemio.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/picorv32.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/picosoc.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "resetn",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "iomem_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "iomem_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "iomem_wstrb",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "iomem_addr",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "iomem_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "iomem_rdata",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "irq_5",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "irq_6",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "irq_7",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "ser_tx",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ser_rx",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "flash_csb",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "flash_clk",
+      "direction": "out",
+      "function": "clock"
+    },
+    {
+      "name": "flash_io0_oe",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "flash_io1_oe",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "flash_io2_oe",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "flash_io3_oe",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "flash_io0_do",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "flash_io1_do",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "flash_io2_do",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "flash_io3_do",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "flash_io0_di",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "flash_io1_di",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "flash_io2_di",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "flash_io3_di",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "processor",
+    "soc",
+    "risc-v",
+    "32-bit",
+    "uart",
+    "spi-flash",
+    "single-clock"
+  ],
+  "known_issues": [
+    "The program runs from an SPI flash, so the design has no memory initialization file and no testbench here; the upstream testbenches need a firmware image built with a RISC-V toolchain."
+  ]
+}

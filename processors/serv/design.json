@@ -1,0 +1,419 @@
+{
+  "format_version": "1.0",
+  "name": "serv",
+  "version": "0.1.0",
+  "description": "SERV, the SErial RISC-V CPU: a bit-serial RV32I core, among the smallest RISC-V cores",
+  "license": "ISC",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/olofk/serv",
+    "revision": "f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8"
+  },
+  "top": "serv_top",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/serv_aligner.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_alu.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_bufreg.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_bufreg2.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_compdec.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_csr.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_ctrl.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_debug.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_decode.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_immdec.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_mem_if.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_rf_if.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_rf_ram.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_rf_ram_if.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_rf_top.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_state.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_synth_wrapper.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/serv_top.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/serv.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "i_timer_irq",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_order",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_insn",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_trap",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_halt",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_intr",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mode",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ixl",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs1_addr",
+      "direction": "out",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs2_addr",
+      "direction": "out",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs1_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs2_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rd_addr",
+      "direction": "out",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rd_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_pc_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_pc_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_addr",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_rmask",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_wmask",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_rf_rreq",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_rf_wreq",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "i_rf_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_wreg0",
+      "direction": "out",
+      "width": 6,
+      "function": "data"
+    },
+    {
+      "name": "o_wreg1",
+      "direction": "out",
+      "width": 6,
+      "function": "data"
+    },
+    {
+      "name": "o_wen0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wen1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wdata0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wdata1",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_rreg0",
+      "direction": "out",
+      "width": 6,
+      "function": "data"
+    },
+    {
+      "name": "o_rreg1",
+      "direction": "out",
+      "width": 6,
+      "function": "data"
+    },
+    {
+      "name": "i_rdata0",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_rdata1",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_ibus_adr",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_ibus_cyc",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "i_ibus_rdt",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "i_ibus_ack",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_dbus_adr",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_dbus_dat",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_dbus_sel",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "o_dbus_we",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_dbus_cyc",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "i_dbus_rdt",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "i_dbus_ack",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_ext_funct3",
+      "direction": "out",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "i_ext_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_ext_rd",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_ext_rs1",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_ext_rs2",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_mdu_valid",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "processor",
+    "risc-v",
+    "32-bit",
+    "bit-serial",
+    "single-clock"
+  ],
+  "known_issues": [
+    "The register file is the module serv_rf_ram, a memory that the user of the core provides or that a tool infers.",
+    "The upstream servant SoC and its testbench are not here: they would need more than 20 rtl files (R-26 of the design-directory spec)."
+  ]
+}

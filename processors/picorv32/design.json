@@ -1,0 +1,375 @@
+{
+  "format_version": "1.0",
+  "name": "picorv32",
+  "version": "0.1.0",
+  "description": "PicoRV32, a small RISC-V (RV32IMC) processor core with optional PCPI multiplier and divider, IRQs and AXI4-Lite, Wishbone and native memory interfaces",
+  "license": "ISC",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/YosysHQ/picorv32",
+    "revision": "ef203c2b0a3fb793280f5114941416c425c5b461"
+  },
+  "top": "picorv32",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/picorv32.v"
+    },
+    {
+      "type": "testbench",
+      "path": "tb/testbench_ez.v",
+      "top": "testbench",
+      "stage": "functional",
+      "license": "Unlicense"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/picorv32.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "resetn",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "trap",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mem_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mem_instr",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mem_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mem_addr",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "mem_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "mem_wstrb",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "mem_rdata",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "mem_la_read",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mem_la_write",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mem_la_addr",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "mem_la_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "mem_la_wstrb",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "pcpi_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "pcpi_insn",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "pcpi_rs1",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "pcpi_rs2",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "pcpi_wr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pcpi_rd",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "pcpi_wait",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pcpi_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "irq",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "eoi",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_order",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_insn",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_trap",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_halt",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_intr",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mode",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_ixl",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs1_addr",
+      "direction": "out",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs2_addr",
+      "direction": "out",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs1_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rs2_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rd_addr",
+      "direction": "out",
+      "width": 5,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_rd_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_pc_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_pc_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_addr",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_rmask",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_wmask",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_rdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_mem_wdata",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_csr_mcycle_rmask",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_csr_mcycle_wmask",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_csr_mcycle_rdata",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_csr_mcycle_wdata",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_csr_minstret_rmask",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_csr_minstret_wmask",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_csr_minstret_rdata",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "rvfi_csr_minstret_wdata",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "trace_valid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "trace_data",
+      "direction": "out",
+      "width": 36,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "processor",
+    "risc-v",
+    "32-bit",
+    "single-clock"
+  ],
+  "known_issues": [
+    "picorv32.v also has the wrappers picorv32_axi and picorv32_wb and the PCPI units; the top is the bare core picorv32, which has parameters for every option.",
+    "testbench_ez.v is the author's self-contained testbench with its program in the file; it is not self-checking beyond what its own text says."
+  ]
+}
