@@ -1,0 +1,103 @@
+{
+  "format_version": "1.0",
+  "name": "chacha",
+  "version": "0.1.0",
+  "description": "ChaCha stream cipher core (8, 12 and 20 rounds, 128/256-bit keys) with a 32-bit memory-mapped register interface (Secworks)",
+  "license": "BSD-2-Clause",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/secworks/chacha",
+    "revision": "d4626d1b21a0b7676f4f9d9f06cc04c210511b7c"
+  },
+  "top": "chacha",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/chacha_qr.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/chacha_core.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/chacha.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/chacha.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "cs",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "we",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "addr",
+      "direction": "in",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "write_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "read_data",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "crypto",
+    "cipher",
+    "stream",
+    "arx",
+    "single-clock"
+  ],
+  "hierarchy": [
+    {
+      "module": "chacha_core",
+      "purpose": "state machine and round logic"
+    },
+    {
+      "module": "chacha_qr",
+      "purpose": "quarter round"
+    }
+  ]
+}

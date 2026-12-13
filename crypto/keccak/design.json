@@ -1,0 +1,80 @@
+{
+  "format_version": "1.0",
+  "name": "keccak",
+  "version": "0.1.0",
+  "description": "Keccak-f[1600] permutation, the core of SHA-3 and SHAKE, one round per clock",
+  "license": "MIT",
+  "top": "keccak_f1600",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/keccak_f1600.v"
+    },
+    {
+      "type": "testbench",
+      "path": "tb/keccak_f1600_tb.v",
+      "top": "keccak_f1600_tb",
+      "stage": "functional"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/keccak.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "start",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "state_in",
+      "direction": "in",
+      "width": 1600,
+      "function": "data"
+    },
+    {
+      "name": "state_out",
+      "direction": "out",
+      "width": 1600,
+      "function": "data"
+    },
+    {
+      "name": "done",
+      "direction": "out",
+      "function": "other"
+    }
+  ],
+  "tags": [
+    "crypto",
+    "hash",
+    "sha-3",
+    "wide-datapath",
+    "single-clock"
+  ]
+}

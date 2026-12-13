@@ -1,0 +1,144 @@
+{
+  "format_version": "1.0",
+  "name": "modexp",
+  "version": "0.1.0",
+  "description": "Modular exponentiation core (Montgomery multiplication, up to 8192-bit operands) with a 32-bit memory-mapped register interface (Secworks)",
+  "license": "BSD-2-Clause",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/secworks/modexp",
+    "revision": "7a3211e0008c7b77c295640079bf014bc57ac6d6"
+  },
+  "top": "modexp",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/adder32.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/shl32.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/shr32.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/blockmem1r1w.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/blockmem2r1w.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/blockmem2r1wptr.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/blockmem2rptr1w.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/montprod.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/residue.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/modexp_core.v"
+    },
+    {
+      "type": "rtl",
+      "path": "rtl/modexp.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/modexp.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "needs": {
+    "features": [
+      "bram"
+    ]
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low",
+      "async": true
+    },
+    {
+      "name": "cs",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "we",
+      "direction": "in",
+      "function": "enable"
+    },
+    {
+      "name": "address",
+      "direction": "in",
+      "width": 12,
+      "function": "data"
+    },
+    {
+      "name": "write_data",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "read_data",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "crypto",
+    "public-key",
+    "rsa",
+    "memory-heavy",
+    "single-clock"
+  ],
+  "hierarchy": [
+    {
+      "module": "modexp_core",
+      "purpose": "control of the exponentiation"
+    },
+    {
+      "module": "montprod",
+      "purpose": "Montgomery product"
+    },
+    {
+      "module": "residue",
+      "purpose": "residue calculation"
+    }
+  ]
+}
