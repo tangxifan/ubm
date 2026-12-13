@@ -1,0 +1,97 @@
+{
+  "format_version": "1.0",
+  "name": "blob_merge",
+  "version": "0.1.0",
+  "description": "Image processing: merges run-length-encoded blobs",
+  "license": "LicenseRef-vtr-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "RLE_BlobMerging",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/blob_merge.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/blob_merge.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "iReset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "iReadFifoEmpty",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "iReadFifoData",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "iWriteFifoFull",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "oReadFifoRequest",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "oWriteBlobData",
+      "direction": "out",
+      "width": 76,
+      "function": "data"
+    },
+    {
+      "name": "oWriteRequest",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "oAvgSizeXaxis",
+      "direction": "out",
+      "width": 11,
+      "function": "data"
+    },
+    {
+      "name": "oAvgSizeYaxis",
+      "direction": "out",
+      "width": 11,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "image-processing"
+  ]
+}

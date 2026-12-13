@@ -1,0 +1,339 @@
+{
+  "format_version": "1.0",
+  "name": "or1200",
+  "version": "0.1.0",
+  "description": "OpenRISC 1200 processor core",
+  "license": "LGPL-2.1-or-later",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "or1200_flat",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/or1200.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/or1200.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "ic_en",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "icpu_adr_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "icpu_cycstb_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "icpu_sel_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "icpu_tag_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "icpu_dat_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "icpu_ack_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "icpu_rty_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "icpu_err_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "icpu_adr_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "icpu_tag_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "immu_en",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "ex_insn",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "ex_freeze",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "id_pc",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "branch_op",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "spr_dat_npc",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rf_dataw",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "du_stall",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "du_addr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "du_dat_du",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "du_read",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "du_write",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "du_dsr",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "du_hwbkpt",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "du_except",
+      "direction": "out",
+      "width": 13,
+      "function": "data"
+    },
+    {
+      "name": "du_dat_cpu",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dc_en",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dcpu_adr_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "dcpu_cycstb_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dcpu_we_o",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "dcpu_sel_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "dcpu_tag_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "dcpu_dat_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "dcpu_dat_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "dcpu_ack_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dcpu_rty_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dcpu_err_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dcpu_tag_i",
+      "direction": "in",
+      "width": 4,
+      "function": "data"
+    },
+    {
+      "name": "dmmu_en",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "sig_int",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "sig_tick",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "supv",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "spr_addr",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "spr_dat_cpu",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "spr_dat_pic",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "spr_dat_tt",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "spr_dat_pm",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "spr_dat_dmmu",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "spr_dat_immu",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "spr_dat_du",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "spr_cs",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "spr_we",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "processor",
+    "openrisc",
+    "32-bit"
+  ],
+  "known_issues": [
+    "The RTL instantiates dual_port_ram, the memory primitives of the VTR benchmarks; the file does not define them (Odin II infers them as memories), so other tools need a model of them."
+  ]
+}

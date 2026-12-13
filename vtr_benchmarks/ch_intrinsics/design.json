@@ -1,0 +1,104 @@
+{
+  "format_version": "1.0",
+  "name": "ch_intrinsics",
+  "version": "0.1.0",
+  "description": "Memory initialization sequence (memset) of a hardware-synthesis test suite",
+  "license": "LicenseRef-vtr-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "memset",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/ch_intrinsics.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/ch_intrinsics.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "start",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "finish",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "m",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "c",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "n",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "memory_controller_write_enable",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "memory_controller_address",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "memory_controller_in",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "memory_controller_out",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "memory",
+    "small"
+  ],
+  "known_issues": [
+    "The RTL instantiates single_port_ram, the memory primitives of the VTR benchmarks; the file does not define them (Odin II infers them as memories), so other tools need a model of them."
+  ]
+}

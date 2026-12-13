@@ -1,0 +1,93 @@
+{
+  "format_version": "1.0",
+  "name": "stereovision3",
+  "version": "0.1.0",
+  "description": "Stereo vision computation, chip 3",
+  "license": "LicenseRef-vtr-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "sv_chip3_hierarchy_no_mem",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/stereovision3.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/stereovision3.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of tm3_clk_v0, tm3_clk_v2"
+    }
+  },
+  "ports": [
+    {
+      "name": "tm3_clk_v0",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "tm3_clk_v2",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "tm3_vidin_llc",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tm3_vidin_vs",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tm3_vidin_href",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tm3_vidin_cref",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tm3_vidin_rts0",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "tm3_vidin_sda",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tm3_vidin_scl",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "vidin_new_data",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "image-processing",
+    "stereo-vision"
+  ]
+}

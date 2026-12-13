@@ -1,0 +1,84 @@
+{
+  "format_version": "1.0",
+  "name": "sha",
+  "version": "0.1.0",
+  "description": "SHA-1 hash core",
+  "license": "LicenseRef-opencores-unrestricted",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "sha1",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/sha.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/sha.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk_i"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk_i",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "rst_i",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "text_i",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "text_o",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "cmd_i",
+      "direction": "in",
+      "width": 3,
+      "function": "data"
+    },
+    {
+      "name": "cmd_w_i",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "cmd_o",
+      "direction": "out",
+      "width": 4,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "crypto",
+    "hash",
+    "small"
+  ]
+}

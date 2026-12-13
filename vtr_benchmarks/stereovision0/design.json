@@ -1,0 +1,133 @@
+{
+  "format_version": "1.0",
+  "name": "stereovision0",
+  "version": "0.1.0",
+  "description": "Stereo vision computation, chip 0",
+  "license": "LicenseRef-vtr-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "sv_chip0_hierarchy_no_mem",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/stereovision0.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/stereovision0.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of tm3_clk_v0"
+    }
+  },
+  "ports": [
+    {
+      "name": "tm3_clk_v0",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "vidin_new_data_fifo",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "v_nd_s1_left_2to0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "v_nd_s2_left_2to0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "v_nd_s4_left_2to0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "v_nd_s1_right_2to0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "v_nd_s2_right_2to0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "v_nd_s4_right_2to0",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tm3_vidout_clock",
+      "direction": "out",
+      "function": "clock"
+    },
+    {
+      "name": "tm3_vidout_hsync",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tm3_vidout_vsync",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "tm3_vidout_blank",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "offchip_sram_data_in",
+      "direction": "in",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "offchip_sram_addr",
+      "direction": "out",
+      "width": 19,
+      "function": "data"
+    },
+    {
+      "name": "offchip_sram_data_out",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "offchip_sram_we",
+      "direction": "out",
+      "width": 8,
+      "function": "data"
+    },
+    {
+      "name": "offchip_sram_oe",
+      "direction": "out",
+      "width": 2,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "image-processing",
+    "stereo-vision"
+  ]
+}

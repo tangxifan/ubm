@@ -1,0 +1,123 @@
+{
+  "format_version": "1.0",
+  "name": "lu32peeng",
+  "version": "0.1.0",
+  "description": "LU matrix decomposition engine with 32 processing elements",
+  "license": "LicenseRef-vtr-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "LU32PEEng",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/LU32PEEng.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/lu32peeng.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "start",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "done",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "burst_begin",
+      "direction": "out",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "mem_local_be",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mem_local_read_req",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mem_local_size",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mem_local_wdata",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mem_local_write_req",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "mem_local_rdata",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mem_local_rdata_valid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mem_local_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "mem_local_wdata_req",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "reset_n",
+      "direction": "in",
+      "function": "reset",
+      "active": "low"
+    },
+    {
+      "name": "mem_local_addr",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "linear-algebra",
+    "large"
+  ],
+  "known_issues": [
+    "The RTL instantiates dual_port_ram, the memory primitives of the VTR benchmarks; the file does not define them (Odin II infers them as memories), so other tools need a model of them."
+  ]
+}

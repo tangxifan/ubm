@@ -1,0 +1,113 @@
+{
+  "format_version": "1.0",
+  "name": "arm_core",
+  "version": "0.1.0",
+  "description": "ARM-compatible 32-bit processor core (OpenCores Amber, a25 variant)",
+  "license": "LGPL-2.1-or-later",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "arm_core",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/arm_core.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/arm_core.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of i_clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "i_clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "i_irq",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_firq",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_system_rdy",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_dat",
+      "direction": "in",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "i_wb_ack",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "i_wb_err",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_adr",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "o_wb_sel",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "o_wb_we",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_dat",
+      "direction": "out",
+      "width": 128,
+      "function": "data"
+    },
+    {
+      "name": "o_wb_cyc",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "o_wb_stb",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "processor",
+    "arm",
+    "32-bit"
+  ]
+}

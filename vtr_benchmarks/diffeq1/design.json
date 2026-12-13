@@ -1,0 +1,55 @@
+{
+  "format_version": "1.0",
+  "name": "diffeq1",
+  "version": "0.1.0",
+  "description": "Differential-equation solver, first version",
+  "license": "LicenseRef-vtr-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "diffeq_paj_convert",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/diffeq1.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/diffeq1.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "arithmetic",
+    "dsp",
+    "small"
+  ]
+}

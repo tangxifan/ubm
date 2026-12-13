@@ -1,0 +1,163 @@
+{
+  "format_version": "1.0",
+  "name": "boundtop",
+  "version": "0.1.0",
+  "description": "Ray-tracing bounding-box computation (the boundtop part of a ray tracer)",
+  "license": "LicenseRef-vtr-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "paj_boundtop_hierarchy_no_mem",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/boundtop.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/boundtop.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of tm3_clk_v0"
+    }
+  },
+  "ports": [
+    {
+      "name": "triIDvalid",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "wanttriID",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "resultready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "globalreset",
+      "direction": "out",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "want_braddr",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "braddr_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "want_brdata",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "brdata_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "want_addr2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "addr2_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "want_data2",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "data2_ready",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "pglobalreset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "tm3_clk_v0",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "tm3_sram_adsp",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "raygroupvalid01",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "busy01",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "raygroupvalid10",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "busy10",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rgAddrValid",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "rgDone",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "rgResultReady",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "input1",
+      "direction": "in",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "ray-tracing",
+    "graphics"
+  ],
+  "known_issues": [
+    "The RTL instantiates single_port_ram, the memory primitives of the VTR benchmarks; the file does not define them (Odin II infers them as memories), so other tools need a model of them."
+  ]
+}

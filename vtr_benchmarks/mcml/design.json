@@ -1,0 +1,161 @@
+{
+  "format_version": "1.0",
+  "name": "mcml",
+  "version": "0.1.0",
+  "description": "Monte Carlo simulation of light transport in multi-layered tissue",
+  "license": "LicenseRef-vtr-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "mcml",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/mcml.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/mcml.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clk"
+    }
+  },
+  "ports": [
+    {
+      "name": "reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "clk",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "constants",
+      "direction": "in",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "read_constants",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "result",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "inc_result",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "calc_in_progress",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "c_absorb_read_counter",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "c_absorb_write_counter",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "absorb_rdaddress_mux",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "absorb_wraddress_mux",
+      "direction": "out",
+      "width": 16,
+      "function": "data"
+    },
+    {
+      "name": "absorb_data_mux",
+      "direction": "out",
+      "width": 64,
+      "function": "data"
+    },
+    {
+      "name": "absorb_wren_mux",
+      "direction": "out",
+      "function": "data"
+    },
+    {
+      "name": "r_counter",
+      "direction": "out",
+      "width": 13,
+      "function": "data"
+    },
+    {
+      "name": "c_counter",
+      "direction": "out",
+      "width": 13,
+      "function": "data"
+    },
+    {
+      "name": "c_const__103",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "c_const__102",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "c_const__101",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "c_const__100",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    },
+    {
+      "name": "c_const__99",
+      "direction": "out",
+      "width": 32,
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "monte-carlo",
+    "large"
+  ],
+  "known_issues": [
+    "The RTL instantiates dual_port_ram and single_port_ram, the memory primitives of the VTR benchmarks; the file does not define them (Odin II infers them as memories), so other tools need a model of them."
+  ]
+}

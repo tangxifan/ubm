@@ -1,0 +1,100 @@
+{
+  "format_version": "1.0",
+  "name": "bgm",
+  "version": "0.1.0",
+  "description": "Monte Carlo simulation of a financial computation (interest-rate model)",
+  "license": "LicenseRef-vtr-benchmark",
+  "origin": {
+    "source": "github",
+    "url": "https://github.com/verilog-to-routing/vtr-verilog-to-routing",
+    "revision": "df86e1c245b9c40cedeb37af90221fdaf9fc6ca9"
+  },
+  "top": "bgm",
+  "files": [
+    {
+      "type": "rtl",
+      "path": "rtl/bgm.v"
+    },
+    {
+      "type": "sdc",
+      "path": "constraints/bgm.sdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "type": "context",
+      "path": "docs/CONTEXT.md",
+      "license": "Apache-2.0"
+    }
+  ],
+  "design_constraints": {
+    "clk_period_ns": {
+      "default": 10.0,
+      "unit": "ns",
+      "description": "Period of clock"
+    }
+  },
+  "ports": [
+    {
+      "name": "clock",
+      "direction": "in",
+      "function": "clock"
+    },
+    {
+      "name": "reset",
+      "direction": "in",
+      "function": "reset",
+      "active": "high"
+    },
+    {
+      "name": "sigma_a",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "sigma_b",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "sigma_c",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Fn",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dw_x",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dw_y",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dw_z",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "dt",
+      "direction": "in",
+      "function": "data"
+    },
+    {
+      "name": "Fn_out",
+      "direction": "out",
+      "function": "data"
+    }
+  ],
+  "tags": [
+    "vtr-benchmark",
+    "finance",
+    "monte-carlo",
+    "large"
+  ]
+}
